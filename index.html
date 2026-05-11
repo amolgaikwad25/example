@@ -1,213 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Endless Runner Game</title>
-<style>
-body{
-    margin:0;
-    overflow:hidden;
-    background:linear-gradient(#87CEEB,#ffffff);
-    font-family:Arial, sans-serif;
-}
-#game{
-    position:relative;
-    width:100vw;
-    height:100vh;
-    perspective:800px;
-    overflow:hidden;
-}
-.track{
-    position:absolute;
-    width:100%;
-    height:100%;
-    background:linear-gradient(#444,#222);
-}
-.player{
-    position:absolute;
-    bottom:50px;
-    width:60px;
-    height:80px;
-    background:red;
-    border-radius:10px;
-    transition:left 0.2s, bottom 0.2s;
-}
-.obstacle, .coin{
-    position:absolute;
-    width:60px;
-    height:60px;
-    top:-100px;
-    border-radius:10px;
-}
-.obstacle{
-    background:black;
-}
-.coin{
-    background:gold;
-    border-radius:50%;
-}
-#score{
-    position:absolute;
-    top:20px;
-    left:20px;
-    font-size:22px;
-    font-weight:bold;
-}
-#gameOver{
-    position:absolute;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.8);
-    color:white;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    font-size:30px;
-}
-button{
-    padding:10px 20px;
-    font-size:18px;
-    margin-top:20px;
-    cursor:pointer;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Static Website</title>
 </head>
-<body>
 
-<div id="game">
-    <div class="track"></div>
-    <div id="player" class="player"></div>
-    <div id="score">Score: 0</div>
-    <div id="gameOver">
-        Game Over
-        <button onclick="restart()">Restart</button>
+<body style="margin:0; font-family:Arial, Helvetica, sans-serif; background:#0f172a; color:white;">
+
+  <!-- Navbar -->
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 60px; background:#111827; position:sticky; top:0;">
+    <h2 style="margin:0; color:#38bdf8;">MyWebsite</h2>
+
+    <div>
+      <a href="#" style="color:white; text-decoration:none; margin:0 15px;">Home</a>
+      <a href="#" style="color:white; text-decoration:none; margin:0 15px;">About</a>
+      <a href="#" style="color:white; text-decoration:none; margin:0 15px;">Services</a>
+      <a href="#" style="color:white; text-decoration:none; margin:0 15px;">Contact</a>
     </div>
-</div>
+  </div>
 
-<script>
-const player = document.getElementById("player");
-const game = document.getElementById("game");
-const scoreDisplay = document.getElementById("score");
-const gameOverScreen = document.getElementById("gameOver");
+  <!-- Hero Section -->
+  <div style="height:90vh; display:flex; justify-content:center; align-items:center; text-align:center; padding:20px; background:linear-gradient(135deg,#0f172a,#1e293b);">
 
-let lane = 1; // 0 left, 1 center, 2 right
-let lanesPos = [window.innerWidth/2 - 150, window.innerWidth/2 - 30, window.innerWidth/2 + 90];
-player.style.left = lanesPos[lane] + "px";
+    <div>
+      <h1 style="font-size:60px; margin-bottom:20px; color:#38bdf8;">
+        Modern Static Website
+      </h1>
 
-let jumping = false;
-let sliding = false;
-let speed = 5;
-let score = 0;
-let gameOver = false;
+      <p style="font-size:20px; max-width:700px; line-height:1.7; color:#cbd5e1;">
+        A beautiful responsive landing page created using only HTML and inline CSS.
+        Clean design, smooth layout, and modern UI.
+      </p>
 
-function movePlayer(){
-    player.style.left = lanesPos[lane] + "px";
-}
+      <button style="
+        margin-top:30px;
+        padding:15px 35px;
+        border:none;
+        border-radius:8px;
+        background:#38bdf8;
+        color:#0f172a;
+        font-size:18px;
+        cursor:pointer;
+        font-weight:bold;
+      ">
+        Get Started
+      </button>
+    </div>
 
-document.addEventListener("keydown", e=>{
-    if(gameOver) return;
+  </div>
 
-    if(e.key === "ArrowLeft" && lane > 0){
-        lane--;
-        movePlayer();
-    }
-    if(e.key === "ArrowRight" && lane < 2){
-        lane++;
-        movePlayer();
-    }
-    if(e.key === "ArrowUp" && !jumping){
-        jump();
-    }
-    if(e.key === "ArrowDown" && !sliding){
-        slide();
-    }
-});
+  <!-- Features -->
+  <div style="padding:80px 50px; background:#111827;">
 
-function jump(){
-    jumping = true;
-    let height = 150;
-    player.style.bottom = height + "px";
-    setTimeout(()=>{
-        player.style.bottom = "50px";
-        jumping = false;
-    },500);
-}
+    <h2 style="text-align:center; font-size:40px; margin-bottom:50px; color:#38bdf8;">
+      Features
+    </h2>
 
-function slide(){
-    sliding = true;
-    player.style.height = "40px";
-    setTimeout(()=>{
-        player.style.height = "80px";
-        sliding = false;
-    },500);
-}
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    ">
 
-function createObstacle(){
-    if(gameOver) return;
+      <div style="
+        background:#1e293b;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 0 20px rgba(0,0,0,0.3);
+      ">
+        <h3 style="color:#38bdf8;">Fast</h3>
+        <p style="color:#cbd5e1;">
+          Lightweight and optimized static webpage with clean structure.
+        </p>
+      </div>
 
-    let obs = document.createElement("div");
-    obs.classList.add(Math.random() > 0.5 ? "obstacle" : "coin");
-    let randomLane = Math.floor(Math.random()*3);
-    obs.style.left = lanesPos[randomLane] + "px";
-    game.appendChild(obs);
+      <div style="
+        background:#1e293b;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 0 20px rgba(0,0,0,0.3);
+      ">
+        <h3 style="color:#38bdf8;">Responsive</h3>
+        <p style="color:#cbd5e1;">
+          Looks great on desktop, tablet, and mobile devices.
+        </p>
+      </div>
 
-    let fall = setInterval(()=>{
-        if(gameOver) clearInterval(fall);
-        obs.style.top = obs.offsetTop + speed + "px";
+      <div style="
+        background:#1e293b;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 0 20px rgba(0,0,0,0.3);
+      ">
+        <h3 style="color:#38bdf8;">Modern UI</h3>
+        <p style="color:#cbd5e1;">
+          Attractive dark theme with professional styling.
+        </p>
+      </div>
 
-        // collision detection
-        if(obs.offsetTop > window.innerHeight - 150 &&
-           obs.offsetTop < window.innerHeight - 70 &&
-           randomLane === lane){
+    </div>
+  </div>
 
-            if(obs.classList.contains("obstacle") && !jumping){
-                endGame();
-            }
-            if(obs.classList.contains("coin")){
-                score += 10;
-                scoreDisplay.innerText = "Score: " + score;
-                obs.remove();
-                clearInterval(fall);
-            }
-        }
-
-        if(obs.offsetTop > window.innerHeight){
-            obs.remove();
-            clearInterval(fall);
-        }
-
-    },20);
-}
-
-function increaseDifficulty(){
-    if(!gameOver){
-        speed += 0.5;
-    }
-}
-
-function gameLoop(){
-    if(!gameOver){
-        score++;
-        scoreDisplay.innerText = "Score: " + score;
-        requestAnimationFrame(gameLoop);
-    }
-}
-
-function endGame(){
-    gameOver = true;
-    gameOverScreen.style.display = "flex";
-}
-
-function restart(){
-    location.reload();
-}
-
-setInterval(createObstacle,1500);
-setInterval(increaseDifficulty,5000);
-gameLoop();
-</script>
+  <!-- Footer -->
+  <div style="
+    background:#020617;
+    padding:25px;
+    text-align:center;
+    color:#94a3b8;
+  ">
+    Amol Gaikwad
+  </div>
 
 </body>
 </html>
