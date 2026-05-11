@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endless Runner Game</title>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(#87CEEB,#ffffff);
+    font-family:Arial, sans-serif;
+}
+#game{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    perspective:800px;
+    overflow:hidden;
+}
+.track{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(#444,#222);
+}
+.player{
+    position:absolute;
+    bottom:50px;
+    width:60px;
+    height:80px;
+    background:red;
+    border-radius:10px;
+    transition:left 0.2s, bottom 0.2s;
+}
+.obstacle, .coin{
+    position:absolute;
+    width:60px;
+    height:60px;
+    top:-100px;
+    border-radius:10px;
+}
+.obstacle{
+    background:black;
+}
+.coin{
+    background:gold;
+    border-radius:50%;
+}
+#score{
+    position:absolute;
+    top:20px;
+    left:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+#gameOver{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    color:white;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-size:30px;
+}
+button{
+    padding:10px 20px;
+    font-size:18px;
+    margin-top:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="game">
+    <div class="track"></div>
+    <div id="player" class="player"></div>
+    <div id="score">Score: 0</div>
+    <div id="gameOver">
+        Game Over
+        <button onclick="restart()">Restart</button>
+    </div>
+</div>
+
+<script>
+const player = document.getElementById("player");
+const game = document.getElementById("game");
+const scoreDisplay = document.getElementById("score");
+const gameOverScreen = document.getElementById("gameOver");
+
+let lane = 1; // 0 left, 1 center, 2 right
+let lanesPos = [window.innerWidth/2 - 150, window.innerWidth/2 - 30, window.innerWidth/2 + 90];
+player.style.left = lanesPos[lane] + "px";
+
+let jumping = false;
+let sliding = false;
+let speed = 5;
+let score = 0;
+let gameOver = false;
+
+function movePlayer(){
+    player.style.left = lanesPos[lane] + "px";
+}
+
+document.addEventListener("keydown", e=>{
+    if(gameOver) return;
+
+    if(e.key === "ArrowLeft" && lane > 0){
+        lane--;
+        movePlayer();
+    }
+    if(e.key === "ArrowRight" && lane < 2){
+        lane++;
+        movePlayer();
+    }
+    if(e.key === "ArrowUp" && !jumping){
+        jump();
+    }
+    if(e.key === "ArrowDown" && !sliding){
+        slide();
+    }
+});
+
+function jump(){
+    jumping = true;
+    let height = 150;
+    player.style.bottom = height + "px";
+    setTimeout(()=>{
+        player.style.bottom = "50px";
+        jumping = false;
+    },500);
+}
+
+function slide(){
+    sliding = true;
+    player.style.height = "40px";
+    setTimeout(()=>{
+        player.style.height = "80px";
+        sliding = false;
+    },500);
+}
+
+function createObstacle(){
+    if(gameOver) return;
+
+    let obs = document.createElement("div");
+    obs.classList.add(Math.random() > 0.5 ? "obstacle" : "coin");
+    let randomLane = Math.floor(Math.random()*3);
+    obs.style.left = lanesPos[randomLane] + "px";
+    game.appendChild(obs);
+
+    let fall = setInterval(()=>{
+        if(gameOver) clearInterval(fall);
+        obs.style.top = obs.offsetTop + speed + "px";
+
+        // collision detection
+        if(obs.offsetTop > window.innerHeight - 150 &&
+           obs.offsetTop < window.innerHeight - 70 &&
+           randomLane === lane){
+
+            if(obs.classList.contains("obstacle") && !jumping){
+                endGame();
+            }
+            if(obs.classList.contains("coin")){
+                score += 10;
+                scoreDisplay.innerText = "Score: " + score;
+                obs.remove();
+                clearInterval(fall);
+            }
+        }
+
+        if(obs.offsetTop > window.innerHeight){
+            obs.remove();
+            clearInterval(fall);
+        }
+
+    },20);
+}
+
+function increaseDifficulty(){
+    if(!gameOver){
+        speed += 0.5;
+    }
+}
+
+function gameLoop(){
+    if(!gameOver){
+        score++;
+        scoreDisplay.innerText = "Score: " + score;
+        requestAnimationFrame(gameLoop);
+    }
+}
+
+function endGame(){
+    gameOver = true;
+    gameOverScreen.style.display = "flex";
+}
+
+function restart(){
+    location.reload();
+}
+
+setInterval(createObstacle,1500);
+setInterval(increaseDifficulty,5000);
+gameLoop();
+</script>
+
+</body>
+</html>
